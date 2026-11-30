@@ -1,4 +1,4 @@
-// AIトレンド朝刊 ブラウザ用の補助関数 ver1.3 (2026-11-30) 4コマの見出し画像を、ロゴの帯の上に収める __fitTop を追加。ver1.2 (2026-11-23) note の週1まとめの飾り（目次・リンクカード・表の画像）を入れる __ph・__menu・__caretEmptyAboveImage を追加し、__capture の input を find で見つけられるようにした。ver1.1 (2026-11-12) ChatGPT で画像を作り、クリップボード経由で note・X に渡す。見出し画像の左下にロゴと社名を入れる（__brand）
+// AIトレンド朝刊 ブラウザ用の補助関数 ver1.4 (2026-11-30) 4コマの見出し画像はロゴを入れず __cover で全面に広げる。ver1.3 (2026-11-30) 4コマの見出し画像を、ロゴの帯の上に収める __fitTop を追加。ver1.2 (2026-11-23) note の週1まとめの飾り（目次・リンクカード・表の画像）を入れる __ph・__menu・__caretEmptyAboveImage を追加し、__capture の input を find で見つけられるようにした。ver1.1 (2026-11-12) ChatGPT で画像を作り、クリップボード経由で note・X に渡す。見出し画像の左下にロゴと社名を入れる（__brand）
 // 使い方：ページを開くたびに、該当する部分（=== CHATGPT === か === TARGET ===）を javascript_tool でそのまま実行して定義する。
 // 流れ（ダウンロードフォルダやコンテナを通さない。画像のデータは Claude の会話に入らない）：
 //   1. ChatGPT のタブ：__send(指示文) → __state() で完成を待つ → __copy() で最後の画像をクリップボードへ
@@ -112,6 +112,13 @@ window.__caretEmptyAboveImage = () => { // note：画像の直前に残った空
 };
 window.__layout = () => [...document.querySelector('.ProseMirror').children].map(e => e.tagName === 'FIGURE' ? (e.querySelector('img') ? 'IMG' : e.querySelector('blockquote') ? 'Q' : 'CARD') : e.tagName === 'TABLE-OF-CONTENTS' ? 'TOC' : e.tagName + (e.tagName === 'P' && !e.textContent.trim() ? '(empty)' : '')).join(','); // 仕上がりの並び（残った［…］が無いことも確かめる）
 window.__order = () => [...document.querySelector('.ProseMirror').children].map(e => e.tagName + (e.tagName === 'H2' ? ':' + e.textContent : '')).join(','); // 並びの確認用
+window.__cover = async (file, W, H, name) => { // 4コマの見出し画像：余白を足さずに W×H いっぱいに広げる（はみ出す分は上下か左右を少し切る）。ロゴは入れない（2026-11-30 高崎さんの決定）
+  const bmp = await createImageBitmap(file); const w = bmp.width, h = bmp.height; const s = Math.max(W / w, H / h);
+  const o = document.createElement('canvas'); o.width = W; o.height = H; const ox = o.getContext('2d'); ox.imageSmoothingQuality = 'high';
+  ox.drawImage(bmp, (W - w * s) / 2, (H - h * s) / 2, w * s, h * s);
+  const blob = await new Promise(r => o.toBlob(r, 'image/jpeg', 0.92));
+  return { file: new File([blob], name, { type: 'image/jpeg' }), info: `${w}x${h} -> ${W}x${H}（切った分 横${Math.round(w * s - W)}px 縦${Math.round(h * s - H)}px）` };
+};
 window.__fitTop = async (file, W, H, name) => { // 4コマの見出し画像：絵の外側の余白を削り、下に約17%の白い帯（ロゴ用）を残して上に収める。__brand が絵を隠さないように
   const bmp = await createImageBitmap(file); const w = bmp.width, h = bmp.height;
   const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(bmp, 0, 0);
