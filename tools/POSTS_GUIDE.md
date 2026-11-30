@@ -277,6 +277,7 @@ posts.json の images に、ChatGPT に送る画像の文言と構成を書く�
 4. 受け取るタブ（見出し画像は毎日 note のタブ。xfig は X の投稿画面のタブ）：TARGET 部分を定義し、__sinkOn() → computer の key "ctrl+v" → __sinkGet() → __fit(window.__got, 幅, 高さ, ファイル名)
    - 見出し画像は 1280×670、note の本文の図（fig1・fig2）は 1080×1620（縦長）、X の図（xfig）は 1200×800
    - note の本文の図は、スマホの幅（390px）に縮めたときに一番小さい文字が16px以上あるかを見る（画像の横幅の5%以上）。小さければ使わずに作り直しを頼む
+   - 4コマの見出し画像（style 4koma）は __fit ではなく __fitTop(window.__got, 1280, 670, ファイル名) を使う（ChatGPT は下の余白をほとんど残さないため、__fit のままだと __brand のロゴの下地が1コマ目の下を隠す。2026-11-30 に起きた）
    - 見出し画像は、続けて __brand(ファイル) で左下に本物のロゴマークと「インフォサクセス」を描き足す（ChatGPT には社名もロゴも描かせず、左下を空けさせている）
 5. note の見出し画像：エディタ上の画像ボタン →「画像をアップロード」を押す前に __capture()、押したら __setFile(null, ファイル) → 切り抜きの画面で「保存」
 6. note の本文の図：__placeAfter(図の after から「## 」を除いた見出しの文字。例 '今週の5本'・'今週やること5つ'。完全に一致させる)で見出しの直後に空の段落を作ってカーソルを置き、__capture() → button[aria-label="メニューを開く"] →「画像」→ __setFile(null, ファイル)。入ったら __dropEmptyBefore(同じ見出しの文字)で見出しと図の間の空の段落を消す（補助関数は tools/browser_helpers.js の TARGET 部分。__placeAfter・__dropEmptyBefore も同じファイル）

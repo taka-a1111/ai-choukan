@@ -1,4 +1,4 @@
-// AIトレンド朝刊 ブラウザ用の補助関数 ver1.2 (2026-11-23) note の週1まとめの飾り（目次・リンクカード・表の画像）を入れる __ph・__menu・__caretEmptyAboveImage を追加し、__capture の input を find で見つけられるようにした。ver1.1 (2026-11-12) ChatGPT で画像を作り、クリップボード経由で note・X に渡す。見出し画像の左下にロゴと社名を入れる（__brand）
+// AIトレンド朝刊 ブラウザ用の補助関数 ver1.3 (2026-11-30) 4コマの見出し画像を、ロゴの帯の上に収める __fitTop を追加。ver1.2 (2026-11-23) note の週1まとめの飾り（目次・リンクカード・表の画像）を入れる __ph・__menu・__caretEmptyAboveImage を追加し、__capture の input を find で見つけられるようにした。ver1.1 (2026-11-12) ChatGPT で画像を作り、クリップボード経由で note・X に渡す。見出し画像の左下にロゴと社名を入れる（__brand）
 // 使い方：ページを開くたびに、該当する部分（=== CHATGPT === か === TARGET ===）を javascript_tool でそのまま実行して定義する。
 // 流れ（ダウンロードフォルダやコンテナを通さない。画像のデータは Claude の会話に入らない）：
 //   1. ChatGPT のタブ：__send(指示文) → __state() で完成を待つ → __copy() で最後の画像をクリップボードへ
@@ -112,6 +112,21 @@ window.__caretEmptyAboveImage = () => { // note：画像の直前に残った空
 };
 window.__layout = () => [...document.querySelector('.ProseMirror').children].map(e => e.tagName === 'FIGURE' ? (e.querySelector('img') ? 'IMG' : e.querySelector('blockquote') ? 'Q' : 'CARD') : e.tagName === 'TABLE-OF-CONTENTS' ? 'TOC' : e.tagName + (e.tagName === 'P' && !e.textContent.trim() ? '(empty)' : '')).join(','); // 仕上がりの並び（残った［…］が無いことも確かめる）
 window.__order = () => [...document.querySelector('.ProseMirror').children].map(e => e.tagName + (e.tagName === 'H2' ? ':' + e.textContent : '')).join(','); // 並びの確認用
+window.__fitTop = async (file, W, H, name) => { // 4コマの見出し画像：絵の外側の余白を削り、下に約17%の白い帯（ロゴ用）を残して上に収める。__brand が絵を隠さないように
+  const bmp = await createImageBitmap(file); const w = bmp.width, h = bmp.height;
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(bmp, 0, 0);
+  const d = x.getImageData(0, 0, w, h).data; let x0 = w, y0 = h, x1 = 0, y1 = 0;
+  for (let j = 0; j < h; j += 2) for (let i = 0; i < w; i += 2) { const k = (j * w + i) * 4;
+    if (765 - d[k] - d[k + 1] - d[k + 2] > 54) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j; } }
+  if (x1 <= x0) { x0 = 0; y0 = 0; x1 = w - 1; y1 = h - 1; }
+  const cw = x1 - x0 + 1, ch = y1 - y0 + 1, top = Math.round(H * 0.02), maxH = H * 0.81;
+  let tw = W * 0.955, th = tw * ch / cw; if (th > maxH) { th = maxH; tw = th * cw / ch; }
+  const o = document.createElement('canvas'); o.width = W; o.height = H; const ox = o.getContext('2d');
+  ox.fillStyle = '#fefefe'; ox.fillRect(0, 0, W, H); ox.imageSmoothingQuality = 'high';
+  ox.drawImage(c, x0, y0, cw, ch, (W - tw) / 2, top, tw, th);
+  const blob = await new Promise(r => o.toBlob(r, 'image/jpeg', 0.92));
+  return { file: new File([blob], name, { type: 'image/jpeg' }), info: `${w}x${h} -> ${W}x${H} 絵の下端 ${Math.round(top + th)}px` };
+};
 window.__brand = async (file, name) => { // 見出し画像（1280×670）の左下に、本物のロゴマークと「インフォサクセス」を描き足す
   const bmp = await createImageBitmap(file); const W = bmp.width, H = bmp.height;
   const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.drawImage(bmp, 0, 0);
