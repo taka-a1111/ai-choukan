@@ -1,4 +1,4 @@
-# AIトレンド朝刊 投稿下書きの組み立て ver2.7 (2026-11-30) 月〜土の見出し画像を「ニュースの帯＋4コマ」（images.eyecatch の style 4koma）にした。ver2.6 (2026-11-30) data/x_pause.json があれば下書きに x_paused を付ける（X の投稿を休む）。ver2.5 (2026-11-26) 短い note の見出しを5つ・冒頭はリード、タイトルを「仕事に起きる変化｜固有名詞と事実」の形に。ver2.4 (2026-11-23) 月〜土にも短い note（毎朝の1本の解説、kind daily の note）を書く。ver2.3 (2026-11-23) 週1まとめの太字の印 [[ ]] と表（note.tables）に対応。ver2.2 (2026-11-23) 日曜に出せなかった週1まとめを翌日以降に出す --makeup を追加。ver2.1 (2026-11-18) 公開前の有料noteの予告（pending_line）に対応。ver2.0 (2026-11-17) note は日曜の週1まとめ（kind=weekly）だけにし、ほかの日は X だけ（kind=daily）。有料noteの案内（data/promo.json）に対応
+# AIトレンド朝刊 投稿下書きの組み立て ver2.7 (2026-11-30) 見出し画像（月〜土・日曜とも）を「ニュースの帯＋4コマ」（images.eyecatch の style 4koma）にした。ver2.6 (2026-11-30) data/x_pause.json があれば下書きに x_paused を付ける（X の投稿を休む）。ver2.5 (2026-11-26) 短い note の見出しを5つ・冒頭はリード、タイトルを「仕事に起きる変化｜固有名詞と事実」の形に。ver2.4 (2026-11-23) 月〜土にも短い note（毎朝の1本の解説、kind daily の note）を書く。ver2.3 (2026-11-23) 週1まとめの太字の印 [[ ]] と表（note.tables）に対応。ver2.2 (2026-11-23) 日曜に出せなかった週1まとめを翌日以降に出す --makeup を追加。ver2.1 (2026-11-18) 公開前の有料noteの予告（pending_line）に対応。ver2.0 (2026-11-17) note は日曜の週1まとめ（kind=weekly）だけにし、ほかの日は X だけ（kind=daily）。有料noteの案内（data/promo.json）に対応
 # 書き方の決まりは tools/POSTS_GUIDE.md。
 # 使い方:
 #   python3 tools/build_posts.py --posts posts.json --date YYYY-MM-DD --repo <リポジトリのdir> [--dry-run] [--any-day]
@@ -287,8 +287,7 @@ def main():
                 elif x_len(str(x["cap"])) > 20:
                     errs.append(f"images.eyecatch.panels[{i}]: cap が長い（全角10字まで）：{x['cap']}")
         else:
-            if kind == "daily":
-                errs.append("images.eyecatch: 月〜土の見出し画像は「ニュースの帯＋4コマ」（style 4koma）で書く")
+            errs.append("images.eyecatch: 見出し画像は「ニュースの帯＋4コマ」（style 4koma）で書く（POSTS_GUIDE 4-2）")
             img_texts.append(("images.eyecatch", " ".join([e.get("head1", ""), e.get("head2", ""), e.get("sub", "")] + list(e.get("labels") or []))))
             for k in ("head1", "head2", "blue", "sub", "struct"):
                 if not e.get(k):
