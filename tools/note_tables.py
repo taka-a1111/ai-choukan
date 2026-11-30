@@ -1,4 +1,5 @@
-# AIトレンド朝刊 noteの表の画像 ver1.0 (2026-11-23) noteのエディタには表が無いので、下書きの note.tables を、スマホで読める大きさの画像にする
+# AIトレンド朝刊 noteの表の画像 ver1.1 (2026-11-30) 語の途中・1字だけの折り返しを避ける（auto-phrase と列幅の自動選択）
+# noteのエディタには表が無いので、下書きの note.tables を、スマホで読める大きさの画像にする
 # 使い方: python3 tools/note_tables.py --date YYYY-MM-DD --repo <リポジトリのdir> --outdir <書き出し先>
 #   書き出し: <outdir>/note-YYYY-MM-DD-<id>.png（横1280px。スマホの幅に縮めても一番小さい文字が16px以上になる大きさ）
 # note.tables の形（POSTS_GUIDE.md 4-3）:
@@ -12,10 +13,28 @@ FONT = "'Noto Sans CJK JP','Noto Sans JP','游ゴシック','Yu Gothic','メイ�
 LOGO = '<svg width="24" height="31" viewBox="0 0 78 100"><polygon fill="#00243F" points="0,12 17,0 17,88 0,88"/><polygon fill="#9FB8CE" points="33,24 72,0 72,12 45,32"/><polygon fill="#0B629E" points="20,24 76,54 24,98 24,76 52,56 20,40"/></svg>'
 
 
-def page(t):
+WIDTHS = {2: [[38, 62], [34, 66], [42, 58], [30, 70], [46, 54]],
+          3: [[27, 43, 30], [30, 40, 30], [32, 36, 32], [25, 42, 33], [34, 38, 28], [28, 36, 36], [26, 36, 38], [25, 35, 40]]}
+
+# 各マスの行数と、1字だけの行（語の切れ端）を数える
+MEASURE = """() => [...document.querySelectorAll('td,th')].map(td => {
+  const tn = [...td.childNodes].filter(n => n.nodeType === 3);
+  const tops = []; let cur = null, cnt = 0, lines = [];
+  for (const n of tn) for (let i = 0; i < n.length; i++) {
+    const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1);
+    const rc = r.getClientRects()[0]; if (!rc) continue;
+    if (cur === null || Math.abs(rc.top - cur) > 4) { if (cur !== null) lines.push(cnt); cur = rc.top; cnt = 0; }
+    if (n.data[i].trim()) cnt++;
+  }
+  if (cur !== null) lines.push(cnt);
+  return {text: td.textContent, lines: lines.length, orphan: lines.length > 1 && lines.some(c => c <= 1)};
+})"""
+
+
+def page(t, widths=None):
     e = html.escape
     n = len(t["cols"])
-    widths = {2: ["38%", "62%"], 3: ["27%", "43%", "30%"]}.get(n, [f"{100 / n:.0f}%"] * n)
+    widths = [f"{w}%" for w in (widths or WIDTHS.get(n, [[round(100 / n)] * n])[0])]
     head = "".join(f'<th style="width:{w};background:#00243F;color:#FCF9F7;font-size:28px;font-weight:700;padding:14px 12px;text-align:left">{e(c)}</th>' for c, w in zip(t["cols"], widths))
     body = ""
     for i, r in enumerate(t["rows"]):
@@ -25,7 +44,7 @@ def page(t):
             for j, c in enumerate(r))
         body += f"<tr>{cells}</tr>"
     note = f'<div style="margin-top:18px;font-size:26px;line-height:1.5;color:#1F3347">{e(t["note"])}</div>' if t.get("note") else ""
-    return f'''<html lang="ja"><body style="margin:0;width:640px;background:#FCF9F7;font-family:{FONT};color:#18202F">
+    return f'''<html lang="ja"><body style="margin:0;word-break:auto-phrase;line-break:strict;width:640px;background:#FCF9F7;font-family:{FONT};color:#18202F">
 <div style="padding:30px 22px 24px">
 <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px"><div style="width:9px;height:44px;background:#0B629E;border-radius:3px"></div><div style="font-size:38px;line-height:1.3;font-weight:700;color:#00243F">{e(t["title"])}</div></div>
 <table style="width:100%;border-collapse:collapse;border-radius:10px;overflow:hidden;table-layout:fixed">{head and "<tr>" + head + "</tr>"}{body}</table>
@@ -65,7 +84,18 @@ async def render(tables, outdir, date):
         pg = await b.new_page(viewport={"width": 640, "height": 400}, device_scale_factor=2)
         files = []
         for t in tables:
-            await pg.set_content(page(t)); await pg.wait_for_timeout(300)
+            best = None
+            for w in WIDTHS.get(len(t["cols"]), [None]):
+                await pg.set_content(page(t, w)); await pg.wait_for_timeout(200)
+                m = await pg.evaluate(MEASURE)
+                n = len(t["cols"])
+                rowmax = sum(max(c["lines"] for c in m[i:i + n]) for i in range(0, len(m), n))  # 表の高さ（行ごとの最大の行数の合計）
+                score = (sum(c["orphan"] for c in m), rowmax, sum(c["lines"] for c in m))
+                if best is None or score < best[0]:
+                    best = (score, w, [c["text"] for c in m if c["orphan"]])
+            await pg.set_content(page(t, best[1])); await pg.wait_for_timeout(300)
+            if best[2]:
+                print(f"注意 {t['id']}: 1字だけの行が残るマス {best[2]}（言葉を短くすると直ります）")
             f = os.path.join(outdir, f"note-{date}-{t['id']}.png")
             await pg.screenshot(path=f, full_page=True)
             files.append(f)
