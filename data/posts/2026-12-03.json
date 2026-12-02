@@ -1,0 +1,77 @@
+{
+ "date": "2026-12-03",
+ "kind": "daily",
+ "updatedAt": "2026-12-03T05:28+09:00",
+ "main": "t2026120301",
+ "others": [
+  "t2026120303",
+  "t2026120304",
+  "t2026120302"
+ ],
+ "main_title": "OpenAIのAIエージェント「dots」、月20ドルのChatGPT Plusで世界に提供：欧州・英国でも",
+ "x": [
+  {
+   "label": "朝の1本",
+   "text": "OpenAIのAIエージェント「dots」が、月20ドルのChatGPT Plusで使えるようになりました。\n\n・これまでは月100ドルからのProなどが対象\n・Slack・Gmailなどとつなぎ、予約やメールの下書きを任せられる\n・作業中のタスクを見て止める画面も追加",
+   "len": 112,
+   "at": "朝"
+  },
+  {
+   "label": "昼の1本",
+   "text": "Anthropicが「Skills over MCP」をβ公開しました。MCPサーバが道具と一緒に、手順書などのスキルも配れます。Pro・Max・Ultraは最初から有効です。\n\nMCPサーバを作っている人は、決まった作業の手順をスキルとして同梱できるか確かめておくと安心です。",
+   "len": 117,
+   "at": "12:15"
+  },
+  {
+   "label": "今日の3つ",
+   "text": "今日のAIニュース、Web担当者向けに3つだけ。\n\n1. OpenAIのAIエージェント「dots」、月20ドルのPlusで世界に提供\n2. Search Console、AI検索からのクリック数とクリック率が見られるように\n3. AWS、企業のデータセンターでClaudeを動かせるように",
+   "len": 114,
+   "at": "20:00"
+  }
+ ],
+ "note": {
+  "title": "予約・メールの下書きを任せるAIが月20ドルのプランに｜OpenAI「dots」、ChatGPT Plusで世界に提供",
+  "body": "OpenAIが、自分から動いて作業を進めるAIエージェント「dots」を、[[月20ドルのChatGPT Plus]]で世界に提供し始めました。これまでは月100ドルからのProなどが対象だったため、予約やメールの下書きといった日々の作業を、[[一般的な料金のプラン]]でAIに任せられるようになります。\n\n## 何が変わった？\ndotsは、指示を受けて自分でアプリを操作しながら作業を進めるAIです。今回、[[Plus・Pro・Business Standard・Business Premium]]で世界に提供され、Enterpriseでは最初から有効になりました。欧州経済領域（EEA）・英国・スイスでも使えるようになっています。\n\n[[1万以上のプラグイン]]（Slack、Googleドライブ、Gmail、Figmaなど）を使い、予約・注文・メールの下書き・ページの見張りをします。作業中のタスクを見て[[止められる画面]]も加わりました。スマホアプリは、dotsのタブがある新しい画面になり、まずPlus・Pro・Businessに届きます。\n\n## いつから・誰が使える？\n12月3日の発表の時点で、[[ChatGPT Plus（月20ドル）以上]]のプランで提供が始まっています。日本で使えるかについて個別の記載はありませんが、「世界に」と発表されています。無料プランへの提供時期は示されていません。dots専用のメールアドレスと、会議に参加して答える機能は近く加わるとされていますが、日付は発表されていません。なお、Walletで買い物を任せられるのは米国のPlusです。\n\n## 仕事への影響（私の見立て）\n見積の追いかけ、サイトの見張り、メールの下書きなど、毎日少しずつ時間を取られる[[定型の連絡]]を任せる候補になると見ています。一方で、AIが自分でアプリを動かす道具なので、最初は人が結果を確かめられる小さな作業から始めるのがよさそうです。\n\n## 今、何をしておくとよい？\nすでにChatGPT Plusを使っているなら、ページの見張りやメールの下書きなど、送る前に自分で確かめられる小さな作業を1つ選んで、dotsに任せてみると様子がつかめます。\n\n## 出典・関連記事\n・OpenAI：dotsをChatGPTでより多くの人に https://openai.com/index/bringing-dots-to-more-people-in-chatgpt\n・The Verge：dots、月20ドルのPlusでも使えるように https://www.theverge.com/ai-artificial-intelligence/1048500/openai-chatgpt-dots-plus-mobile-redesign\n・TechCrunch：OpenAI、dotsをChatGPT Plusに https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/\n\n小さな会社に関係のあるAIニュースは、日曜の朝の週1まとめで、今週やることと一緒にまとめています。\nhttps://note.com/infosuccess_jp/n/n52caa97241c6\n\n自社がChatGPTやGoogleのAIに出ているかを30分で調べ、今日直せる所まで直したい方へ（チェックリスト・5,000円）\nhttps://note.com/infosuccess_jp/n/n2ba5db73801b"
+ },
+ "x_topics": [
+  "t2026120307"
+ ],
+ "images": {
+  "eyecatch": {
+   "style": "4koma",
+   "head": "AIエージェントdots、Plusでも提供",
+   "badge": "月20ドルで",
+   "panels": [
+    {
+     "cap": "予約を任せる",
+     "scene": "人がスマホで小さなAIロボットに頼みごとをし、ロボットがカレンダーに予約の印をつけている"
+    },
+    {
+     "cap": "メールの下書き",
+     "scene": "パソコンの画面で小さなAIロボットがメールの下書きを書き、人が横で読んで確かめている"
+    },
+    {
+     "cap": "ページを見張る",
+     "scene": "小さなAIロボットが双眼鏡でパソコンの画面のページを見張っている（実在のサイトの画面は描かない）"
+    },
+    {
+     "cap": "途中で止められる",
+     "scene": "人がスマホの画面で、作業中の一覧を見て一時停止のボタンを押している"
+    }
+   ]
+  },
+  "xfig": {
+   "title": "MCPの新機能",
+   "texts": [
+    "1つ目の箱：見出し「β版」、説明「Skills over MCP：手引きも配る」",
+    "2つ目の箱：見出し「正式版」、説明「Tasks：待たずに進める」",
+    "3つ目の箱：見出し「正式版」、説明「Elicitation：途中で承認を求める」",
+    "4つ目の箱：見出し「近く提供」、説明「File Uploads：ファイルを渡す」"
+   ],
+   "note": "道具と一緒に手順も配れるように",
+   "struct": "同じ幅の横長の箱4つを上から下へ積む（並列）。各箱の中は、左に見出し（濃紺の太字）、右に説明。1つ目の箱だけ濃紺の塗りに白文字、残りは淡いブルーの塗り。実在の企業のロゴは描かない",
+   "alt": "MCPの新機能を、β版のSkills over MCP、正式版のTasksとElicitation、近く提供のFile Uploadsの4つの箱で示した図"
+  }
+ },
+ "x_paused": true
+}
