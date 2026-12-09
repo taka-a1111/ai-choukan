@@ -1,0 +1,77 @@
+{
+ "date": "2026-12-10",
+ "kind": "daily",
+ "updatedAt": "2026-12-10T05:28+09:00",
+ "main": "t2026121000",
+ "others": [
+  "t2026121004",
+  "t2026121006",
+  "t2026121009"
+ ],
+ "main_title": "Google、仕事用のGeminiエージェントを世界で提供開始：Claudeも選べ、メールアドレスを持つAIの同僚「minis」も",
+ "x": [
+  {
+   "label": "朝の1本",
+   "text": "Googleが仕事用のAIエージェント「Gemini agent」を世界で順に提供し始めました。\n\n・会社のメール・文書・予定を使って作業\n・ClaudeのOpus 5.5とSonnet 5.5も選べる\n・専用メールを持つ小さなAIの同僚「minis」も作れる",
+   "len": 102,
+   "at": "朝"
+  },
+  {
+   "label": "昼の1本",
+   "text": "Windows Updateの12月版は、過去最多の1541件の脆弱性を直します。.NET Frameworkの弱点は深刻度「緊急」で、認証なしで任意のコードを動かされるおそれがあります。\n\nWindowsのPCやサーバーを使っているなら、12月の更新を早めに当てて再起動しておきましょう。",
+   "len": 122,
+   "at": "12:15"
+  },
+  {
+   "label": "今日の3つ",
+   "text": "今日のAIニュース、Web担当者向けに3つだけ。\n\n1. Google「Gemini agent」を世界で提供。メールや文書の作業をAIに\n2. 画像AI「Nano Banana 3」、Geminiアプリは無料でも18歳以上なら使える\n3. MetaのAIエージェント「Muse」がMessengerでも。一番の用途は買い物",
+   "len": 122,
+   "at": "20:00"
+  }
+ ],
+ "note": {
+  "title": "メールや文書の作業をAIの同僚に任せる｜Google「Gemini agent」世界で順に提供、Claudeも選べる",
+  "body": "Googleが、Google WorkspaceやSlackなどの中で仕事を進めるAIエージェント「Gemini agent」を、世界で順に提供し始めました。[[メールや文書、予定を使った作業をAIに頼める]]ようになり、AnthropicのClaudeも選べます。Workspaceを使う小さな会社には、AIの使い方が変わるかもしれない話です。\n\n## 何が変わった？\nGemini agentは、[[会社のメール・文書・カレンダー]]などのデータを使って作業し、Slack、Microsoft 365、Salesforceともつなげます。モデルはGeminiのほか、[[Claude Opus 5.5とSonnet 5.5]]をすでに選べ、OpenAIのモデルも12月14日から試験的に使えるようになります。\n\n用途を決めた小さなエージェント「minis」も作れます。チーム用のminisは[[専用のメールアドレスとGoogleドライブ]]を持ち、チャットのグループに入って手伝います。個人用は本人の権限の中で動き、許可したデータだけを使います。料金は、[[使った分だけ払うか、上限のある定額か]]を選べます。\n\n## いつから・誰が使える？\nGemini agentは[[米国時間の12月9日から段階的に]]世界で提供が始まり、既存のWorkspaceの顧客は数週間のうちに使えるようになります。minisはチーム用からプレビューで始まり、個人用と複数人での共同作業は数週間のうちとしています。日本で使える時期や日本語への対応、具体的な金額は、今回の記事からは確認できていません。\n\n## 仕事への影響（私の見立て）\nメールの下書きや資料の整理を、ふだんのWorkspaceの中でAIに頼む場面が増えると見ています。一方で、[[どのデータを使わせるか、誰が有効にするか]]を先に決めておかないと、思わぬ範囲まで使われるおそれもありそうです。\n\n## 今、何をしておくとよい？\n日本で使える時期はまだ分からないので今は様子見でよく、使えるようになったときに、AIに使わせてよいメール・文書・ドライブの範囲を決めれば十分です。\n\n## 出典・関連記事\n・The Verge：Google、仕事用のGemini agentを世界で提供 https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis\n・The Decoder：Geminiの仕事用エージェントに他社のモデル、minisも https://the-decoder.com/google-brings-rival-ai-models-into-its-gemini-business-agent-while-launching-minis-as-ai-teammates/\n・TechCrunch：Google、仕事を手伝うAIの助手「Gemini minis」 https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/\n\n小さな会社に関係のあるAIニュースは、日曜の朝の週1まとめで、今週やることと一緒にまとめています。\nhttps://note.com/infosuccess_jp/n/n52caa97241c6\n\n自社がChatGPTやGoogleのAIに出ているかを30分で調べ、今日直せる所まで直したい方へ（チェックリスト・5,000円）\nhttps://note.com/infosuccess_jp/n/n2ba5db73801b"
+ },
+ "x_topics": [
+  "t2026121002"
+ ],
+ "images": {
+  "eyecatch": {
+   "style": "4koma",
+   "head": "仕事用AI Gemini agent開始",
+   "badge": "Claudeも選べる",
+   "panels": [
+    {
+     "cap": "仕事をAIに頼む",
+     "scene": "人がノートパソコンの前で、隣の小さなAIロボットに仕事を頼んでいる（画面の中に文字は書かない。実在のアプリの画面は描かない）"
+    },
+    {
+     "cap": "メールや文書を使う",
+     "scene": "小さなAIロボットが、封筒・書類・カレンダーのアイコンを手早く整理している"
+    },
+    {
+     "cap": "AIのモデルを選ぶ",
+     "scene": "小さなAIロボットが、色の違う3つの箱の中から1つを選んでいる（箱にロゴや文字は書かない）"
+    },
+    {
+     "cap": "AIの同僚minis",
+     "scene": "自分の封筒のマークを持った小さなAIロボットが、人たちのチャットの吹き出しの輪に加わっている（吹き出しの中に文字は書かない）"
+    }
+   ]
+  },
+  "xfig": {
+   "title": "12月の更新のポイント",
+   "texts": [
+    "1つ目の箱：見出し「修正の数」、説明「過去最多の1541件」",
+    "2つ目の箱：見出し「緊急の弱点」、説明「.NET Frameworkの弱点」",
+    "3つ目の箱：見出し「見つけ方」、説明「OpenAIのAIで発見」",
+    "4つ目の箱：見出し「やること」、説明「更新を当てて再起動」"
+   ],
+   "note": "早めに更新を当てて再起動を",
+   "struct": "並列の型。同じ幅の横長の箱を上から4つ積む。各箱の左に見出し（濃紺の太字）、右に説明。最後に図の下の補足を濃紺の帯に白文字で。実在の企業のロゴやアプリの画面は描かない",
+   "alt": "Windows Updateの12月版について、修正の数、緊急の弱点、見つけ方、やることを4つの箱で示した図"
+  }
+ },
+ "x_paused": true
+}
