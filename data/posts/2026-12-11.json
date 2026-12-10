@@ -1,0 +1,77 @@
+{
+ "date": "2026-12-11",
+ "kind": "daily",
+ "updatedAt": "2026-12-11T05:28+09:00",
+ "main": "t2026121101",
+ "others": [
+  "t2026121100",
+  "t2026121104",
+  "t2026121102"
+ ],
+ "main_title": "Google AI Ultraの契約者、Hermes AgentやOpenClawなど7つの他社エージェントでGemini 4を使えるように",
+ "x": [
+  {
+   "label": "朝の1本",
+   "text": "GoogleのAI Ultraの契約者が、他社のAIエージェント7つでGemini 4を使えるようになりました（2027年1月9日までの試験提供）。\n\n・設定でプランを選び、Googleアカウントをつなぐだけ\n・APIの従量課金なし、月間の枠は別\n・対象外のツールで使うのは今も規約違反",
+   "len": 121,
+   "at": "朝"
+  },
+  {
+   "label": "昼の1本",
+   "text": "Googleの情報整理ツールのチャットがGemini 4になり、誤った情報の生成が93％減りました。Web検索を切り、登録した資料だけで答えさせることもできます（この機能は全利用者向け）。\n\n記事や提案書の下調べは、集めた公式資料だけを入れて検索を切ると、根拠の分かる要約を作りやすくなります。",
+   "len": 136,
+   "at": "12:15"
+  },
+  {
+   "label": "今日の3つ",
+   "text": "今日のAIニュース、Web担当者向けに3つだけ。\n\n1. Google AI Ultraの枠で、他社のAIエージェント7つからGemini 4を使える\n2. 仕事用のGeminiエージェントは日本でも順次。Business Starterはアプリ内で使えず\n3. Googleの文字起こしAI「Gemini Transcribe」、最長8時間の録音に対応",
+   "len": 130,
+   "at": "20:00"
+  }
+ ],
+ "note": {
+  "title": "定額のGeminiの枠を、開発向けの他社AIでも使える｜Google AI Ultra、2027年1月9日まで試験提供",
+  "body": "Googleが、個人向けの最上位プラン「Google AI Ultra」の利用枠を、Hermes AgentやOpenClawなど[[7つの他社のAIエージェント]]で使える試験提供を始めました。これまで他社のエージェントでプランの枠を使うとアカウント停止のおそれがありましたが、対象のツールでは公式に認められた形です。開発やサイト制作でAIエージェントを試している人には、API料金を気にせずGemini 4を試せる機会になります。\n\n## 何が変わった？\n対象はAmp、Vercelのfx、Hermes Agent、omp、OpenClaw、OpenCode、Piの7つです。エージェントの設定で「Google AI Ultra plan」を選び、Googleアカウントをつなぐだけで、[[APIの従量課金なし]]で使えます。使えるモデルはGemini 4 Neon・Carbon・Hydrogenと、Gemini 3.5 Flash-Liteの4つです。\n\n他社エージェント用の[[月間の枠は別]]に設けられ、Antigravity・Geminiアプリ・AI Studioの利用上限は減りません。つないだアプリに渡るのは[[推論の権限だけ]]で、Gmailやドライブ、Geminiアプリのチャットなどには触れないとしています。\n\n## いつから・誰が使える？\nGoogle AI Ultraの契約者が、[[2027年1月9日まで]]の試験提供として使えます。Google側の追加料金はありません。期間のあとは、対象のアプリや枠が変わる可能性があります。日本で使えるかは、今回の記事からは確認できていません。\n\n## 仕事への影響（私の見立て）\nUltraをすでに契約している人なら、OpenCodeなどのエージェントでサイトの修正や小さな自動化を試すとき、APIの請求額を気にせずGemini 4を比べやすくなると見ています。一方で、[[対象外のツールでプランの枠を使うのは今も規約違反]]なので、使うツールが7つに入っているかは毎回確かめておくと安心です。\n\n## 今、何をしておくとよい？\nUltraを契約していなければ今は様子見でよく、契約している人は、ふだん使うエージェントが対象の7つに入っているかを確かめてから試せば十分です。\n\n## 出典・関連記事\n・Google：他社のコーディングエージェントでGemini 4を https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/\n・ITmedia AI+：Google AI Ultraの枠でHermes AgentやOpenClawが使える https://www.itmedia.co.jp/aiplus/article/2612/10/2000003911/\n・GIGAZINE：GeminiがHermes AgentやOpenClawで公式に使えるように https://gigazine.net/news/20261210-gemini-third-party-coding-agents/\n\n小さな会社に関係のあるAIニュースは、日曜の朝の週1まとめで、今週やることと一緒にまとめています。\nhttps://note.com/infosuccess_jp/n/n52caa97241c6\n\n自社がChatGPTやGoogleのAIに出ているかを30分で調べ、今日直せる所まで直したい方へ（チェックリスト・5,000円）\nhttps://note.com/infosuccess_jp/n/n2ba5db73801b"
+ },
+ "x_topics": [
+  "t2026121108"
+ ],
+ "images": {
+  "eyecatch": {
+   "style": "4koma",
+   "head": "他社AIでGemini 4が使える",
+   "badge": "追加料金なし",
+   "panels": [
+    {
+     "cap": "対象ツールを開く",
+     "scene": "人がノートパソコンの前で、7つの小さな道具箱の中から1つを開いている（箱にロゴや文字は書かない。実在のアプリの画面は描かない）"
+    },
+    {
+     "cap": "Ultraプランを選ぶ",
+     "scene": "画面の中の設定のメニューから、人が1つの項目を指で選んでいる（画面に文字は書かない）"
+    },
+    {
+     "cap": "アカウントをつなぐ",
+     "scene": "ノートパソコンと鍵のマークが線でつながり、小さな盾のマークが添えてある（推論の権限だけ渡すイメージ）"
+    },
+    {
+     "cap": "Gemini 4で作業",
+     "scene": "小さなAIロボットが、人の隣でプログラムの書類を手早く整えている（書類に文字は書かない）"
+    }
+   ]
+  },
+  "xfig": {
+   "title": "資料だけで答えるAI",
+   "texts": [
+    "1つ目の箱：見出し「誤った情報」、説明「生成が93％減った」",
+    "2つ目の箱：見出し「役に立たない回答」、説明「33％減った」",
+    "3つ目の箱：見出し「回答の速さ」、説明「13％速くなった」",
+    "4つ目の箱：見出し「Web検索を切る」、説明「登録した資料だけで回答」"
+   ],
+   "note": "下調べは登録した資料だけで答えさせる",
+   "struct": "並列の型。同じ幅の横長の箱を上から4つ積む。各箱の左に見出し（濃紺の太字）、右に説明。最後に図の下の補足を濃紺の帯に白文字で。実在の企業のロゴやアプリの画面は描かない",
+   "alt": "Gemini Notebookのチャットの強化について、誤った情報の減少、役に立たない回答の減少、速さ、Web検索を切る機能を4つの箱で示した図"
+  }
+ },
+ "x_paused": true
+}
