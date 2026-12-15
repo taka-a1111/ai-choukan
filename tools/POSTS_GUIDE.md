@@ -1,4 +1,4 @@
-# 投稿下書きの書き方と投稿の手順（note・X・Facebook） ver4.4 (2026-11-30)
+# 投稿下書きの書き方と投稿の手順（note・X・Facebook） ver4.5 (2026-12-15)
 
 AIトレンド朝刊の号から、インフォサクセス名義の投稿の下書きを作り、投稿するときの決まり。
 
@@ -312,12 +312,19 @@ posts.json の images に、ChatGPT に送る画像の文言と構成を書く�
 - X は休止中（2026-11-30 高崎さんの決定）：data/x_pause.json があるか、data/posts/D.json に "x_paused": true があるときは、X のページを開かず、X には何も入力しない。Chrome を自動で操作して X に投稿するのは X の規約（API 以外の自動化の禁止）に反し、11/19 からアカウントがロックされているため。note（日曜は Facebook も）だけを出し、x_urls が無くても投稿済みとして終える。報告と通知に X のことは書かない。再開は高崎さんが決め、そのときは公式 API など規約に沿った方法にする（休止を解くときは data/x_pause.json を消す）
 - 日付 D は TZ=Asia/Tokyo date +%F で取る。日曜かどうかは TZ=Asia/Tokyo date +%u が 7 か
 - data/posts/D.json が無い：下書きが出ていない。投稿せず、通知して終わる
-- posted.x_urls と posted.note_url がある：投稿済み。何もせず終わる。note_url だけがあって x_urls が無いときは、X（日曜は Facebook も）だけを続ける。x_urls だけがある（古い形の下書きなど）ときも投稿済みとして終わる
+- 投稿済みの判定（X の休止中）：posted.note_url があれば投稿済み。何もせず終わる（kind が weekly で posted.facebook が無いときだけ、Facebook の紹介を続ける）
+- 投稿済みの判定（X を再開したあと）：posted.x_urls と posted.note_url の両方があれば投稿済み。note_url だけなら X（日曜は Facebook も）だけを続ける。x_urls だけがある（古い形の下書きなど）ときも投稿済みとして終わる
+- 記録が無くても公開済みのことがある（2026-12-01〜12-15 は、公開できたのに push の権限が無く記録だけ失敗していた）。画像を作る前に、Chrome で https://note.com/infosuccess_jp を開き、D の下書きと同じタイトルの記事が無いかを必ず見る。あれば出し直さず、その URL を mark_posted.py で記録して push し、終わる
+- push できるかを投稿の前に確かめる（8-1b）
 - "hold": true がある：高崎さんが止めた日。投稿せず、通知して終わる
 - 共有ログ imggen_log に、作成から60分以内の run_chatgpt_ai-choukan_D- や done_chatgpt_ai-choukan_D- があれば、別の実行が今日の分を進めている。二重に投稿しないよう、何もせず通知して終わる
 - PC の Chrome（Claude in Chrome）につながらない：投稿せず、「AI朝刊の投稿：PCのChromeにつながらず投稿できませんでした。アプリのボタンから頼めば出せます」と通知して終わる
 - note のアカウントが infosuccess_jp でない：note は何も入力せず通知する（X は続けてよい。朝の1本には最新の週1まとめのURLを足す。日曜は週1まとめのURLなしで出す）
 - X は 7-0 のとおり @infosuccess_jp に切り替えてから進み、終わったら元に戻す
+
+### 8-1b. 記録を書き込めるかの確認
+- clone のあと、git push --dry-run origin HEAD:refs/heads/perm-check を実行する（試すだけで、何も送られない）
+- 失敗したら、add_repo（access push）をもう1回だけ呼んで試し直す。それでもだめなら、投稿は止めずに note を公開し、共有ログ imggen_log に「note_chatgpt_ai-choukan_D-posted」という名前で公開URLを残し、「記録だけ書き込めていない」ことと git のエラー文を知らせる。次の回は、このファイルがあれば投稿済みとして扱い、push できるようになっていればその URL を記録する
 
 ### 8-2. 投稿
 - 月〜土（kind が daily。note が無い古い形の下書きは X だけ）
