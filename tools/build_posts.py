@@ -1,4 +1,4 @@
-# AIトレンド朝刊 投稿下書きの組み立て ver2.8 (2026-12-22) 書き込みのあと、前の日までの投稿済みの記録の抜けを sync_posted.py で埋める。ver2.7 (2026-11-30) 見出し画像（月〜土・日曜とも）を「ニュースの帯＋4コマ」（images.eyecatch の style 4koma）にした。ver2.6 (2026-11-30) data/x_pause.json があれば下書きに x_paused を付ける（X の投稿を休む）。ver2.5 (2026-11-26) 短い note の見出しを5つ・冒頭はリード、タイトルを「仕事に起きる変化｜固有名詞と事実」の形に。ver2.4 (2026-11-23) 月〜土にも短い note（毎朝の1本の解説、kind daily の note）を書く。ver2.3 (2026-11-23) 週1まとめの太字の印 [[ ]] と表（note.tables）に対応。ver2.2 (2026-11-23) 日曜に出せなかった週1まとめを翌日以降に出す --makeup を追加。ver2.1 (2026-11-18) 公開前の有料noteの予告（pending_line）に対応。ver2.0 (2026-11-17) note は日曜の週1まとめ（kind=weekly）だけにし、ほかの日は X だけ（kind=daily）。有料noteの案内（data/promo.json）に対応
+# AIトレンド朝刊 投稿下書きの組み立て ver2.9 (2026-12-22) 直前の日曜の週1まとめが無い月〜木は、短い note を止めて週1まとめを作らせる。ver2.8 (2026-12-22) 書き込みのあと、前の日までの投稿済みの記録の抜けを sync_posted.py で埋める。ver2.7 (2026-11-30) 見出し画像（月〜土・日曜とも）を「ニュースの帯＋4コマ」（images.eyecatch の style 4koma）にした。ver2.6 (2026-11-30) data/x_pause.json があれば下書きに x_paused を付ける（X の投稿を休む）。ver2.5 (2026-11-26) 短い note の見出しを5つ・冒頭はリード、タイトルを「仕事に起きる変化｜固有名詞と事実」の形に。ver2.4 (2026-11-23) 月〜土にも短い note（毎朝の1本の解説、kind daily の note）を書く。ver2.3 (2026-11-23) 週1まとめの太字の印 [[ ]] と表（note.tables）に対応。ver2.2 (2026-11-23) 日曜に出せなかった週1まとめを翌日以降に出す --makeup を追加。ver2.1 (2026-11-18) 公開前の有料noteの予告（pending_line）に対応。ver2.0 (2026-11-17) note は日曜の週1まとめ（kind=weekly）だけにし、ほかの日は X だけ（kind=daily）。有料noteの案内（data/promo.json）に対応
 # 書き方の決まりは tools/POSTS_GUIDE.md。
 # 使い方:
 #   python3 tools/build_posts.py --posts posts.json --date YYYY-MM-DD --repo <リポジトリのdir> [--dry-run] [--any-day]
@@ -141,6 +141,15 @@ def load_promo(repo, pending=False):
     return [x for x in xs if str(x.get("url") or "").startswith("http")]
 
 
+def missing_weekly(repo, dD):
+    """直前の日曜〜前日に、週1まとめの下書きが1本も無ければ True"""
+    for i in range(1, dD.weekday() + 2):
+        f = os.path.join(repo, "data", "posts", (dD - timedelta(days=i)).strftime("%Y-%m-%d") + ".json")
+        if os.path.exists(f) and json.load(open(f, encoding="utf-8")).get("kind") == "weekly":
+            return False
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--posts", required=True)
@@ -169,6 +178,8 @@ def main():
         errs.append("週1まとめ（weekly）は日曜だけ。月〜土は kind を daily にし、note を書かない")
     if kind == "daily" and sunday:
         errs.append("日曜は週1まとめ（kind を weekly）を作る")
+    if kind == "daily" and dD.weekday() <= 3 and missing_weekly(a.repo, dD):
+        errs.append("直前の日曜の週1まとめが出ていません。今日は kind を weekly にし、--makeup を付けて作る（POSTS_GUIDE 第6章）")
 
     # 選んだ話題（D の号と、週1まとめはその週の号）
     picked = []  # (topic, items_dict)
