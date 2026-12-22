@@ -1,4 +1,4 @@
-# 投稿下書きの書き方と投稿の手順（note・X・Facebook） ver4.5 (2026-12-15)
+# 投稿下書きの書き方と投稿の手順（note・X・Facebook） ver4.6 (2026-12-22)
 
 AIトレンド朝刊の号から、インフォサクセス名義の投稿の下書きを作り、投稿するときの決まり。
 
@@ -325,6 +325,8 @@ posts.json の images に、ChatGPT に送る画像の文言と構成を書く�
 ### 8-1b. 記録を書き込めるかの確認
 - clone のあと、git push --dry-run origin HEAD:refs/heads/perm-check を実行する（試すだけで、何も送られない）
 - 失敗したら、add_repo（access push）をもう1回だけ呼んで試し直す。それでもだめなら、投稿は止めずに note を公開し、共有ログ imggen_log に「note_chatgpt_ai-choukan_D-posted」という名前で公開URLを残し、「記録だけ書き込めていない」ことと git のエラー文を知らせる。次の回は、このファイルがあれば投稿済みとして扱い、push できるようになっていればその URL を記録する
+- 書き込めなかった記録は、翌朝の下書き（build_posts.py）が note の公開記事と照らして自動で埋める（tools/sync_posted.py。公開日とタイトルが両方一致したものだけ）。記録の抜けだけなら、高崎さんに作業を頼まない
+- 下書きの git add は data/posts をまとめて指定する（埋めた前の日の記録も入れるため）
 
 ### 8-2. 投稿
 - 月〜土（kind が daily。note が無い古い形の下書きは X だけ）
